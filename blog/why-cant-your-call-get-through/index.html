@@ -1,0 +1,189 @@
+<!doctype html><html lang=en dir=ltr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Why can't your phone call get through? · Blog · Sarbhanu Baidya</title><meta name=description content="An engineer by training, a statistician by curiosity and a builder at heart. I’m interested in the ideas behind things, the mathematics beneath them and the challenge of turning abstract thinking into something tangible. Always exploring, questioning and learning along the way."><meta name=google-site-verification content="tHNYL4PsUtk9gCATk3h_Ba0o9jL8MqJLribUww9VF04"><link rel=canonical href=https://sarbhanub.github.io/blog/why-cant-your-call-get-through/><link rel=icon href=/favicon/frog13.gif type=image/gif><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel=stylesheet><link rel=stylesheet href=/css/style.min.css><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css><script defer src=https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.js></script><script defer src=https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/contrib/auto-render.min.js onload='renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:!0},{left:"$",right:"$",display:!1},{left:"\\(",right:"\\)",display:!1},{left:"\\[",right:"\\]",display:!0}]})'></script><script async data-goatcounter=https://sarbhanub.goatcounter.com/count src=https://gc.zgo.at/count.js></script><script defer src=/js/ex.js></script><script defer src=/js/cc.js></script><script defer src=/js/ts.js></script><script defer src=/js/pv.js data-goatcounter=sarbhanub></script></head><body><header class=site-header><a class=site-header__brand href=https://sarbhanub.github.io/><span class="site-header__title squashed-uppercase">Sarbhanu Baidya</span></a><nav class=site-header__navigation aria-label="Main navigation"><ul class=site-header__menu><li class=site-header__menu-item><a class=site-header__menu-link href=/blog/ title=blog>blog</a><li class=site-header__menu-item><a class=site-header__menu-link href=/projects title=projects>projects</a><li class=site-header__menu-item><a class=site-header__menu-link href=/about/ title=about>about</a><li class=site-header__menu-item><a class=site-header__menu-link href=/tags/ title=tags>tags</a></ul></nav></header><main class=main-content><article class=single-page><header class=post-header><h1 class="post-header__title squashed-uppercase">Why can't your phone call get through?</h1><div class=post-meta><time class=post-meta__date datetime=2026-12-05T00:00:00Z>Posted on Dec 5, 2026
+</time><span class=post-meta__views data-goatcounter-path=/blog/why-cant-your-call-get-through/ aria-busy=true><span class=post-meta__views-count aria-live=polite><span class=post-meta__views-loader aria-hidden=true></span>
+</span><span class=post-meta__views-label>views</span>
+</span><span class=post-meta__reading-time>10 mins read</span></div></header><div class=single-page__content><figure><img src=/blog/why-cant-your-call-get-through/assets/image/russ-lee-med.webp alt="A cell tower in a green valley"><figcaption><p>Photo by Russ L. on <a href=https://unsplash.com/photos/a-communication-tower-on-a-green-hill-cloudy-sky-9MkZQzFqLO8>Unsplash</a>.</figcaption></figure><p>You dial a number, wait for a few seconds and suddenly hear a message saying that the network is busy or the call cannot be connected. It is tempting to think that something has gone wrong with the connection. But sometimes the explanation is much simpler: the communication system has no available channel to accommodate another call. Every channel in the serving base station may already be occupied by ongoing conversations. A new call request arrives, but there is simply no capacity left to serve it.<p>This is a familiar problem in telecommunications engineering. A cellular network must continuously accommodate new call requests while existing calls terminate at unpredictable instants. The number of occupied communication channels therefore changes randomly with time. Rather than attempting to predict the exact arrival and termination time of every call, we can study the probability that a given number of channels are occupied at any instant. This leads us naturally to a Continuous-Time Markov Chain, where the state of the system represents the number of active calls and transitions occur whenever a call arrives or terminates.<h4 id=a-cellular-system-as-a-stochastic-process>A cellular system as a stochastic process</h4><p>Consider a cellular base station equipped with a fixed number of communication channels. Each channel can accommodate one call at a time, and therefore the maximum number of simultaneous calls is limited by the available channel capacity. Suppose call requests arrive according to a Poisson process with rate $\lambda$, while the duration of each call follows an exponential distribution with parameter $\mu$. We also assume that call arrivals and call durations are independent and that a new call is rejected whenever all channels are occupied.<p>Let $X(t)$ denote the number of active calls in the base station at time $t$. If the system has $c$ communication channels, its state space is</p>$$
+S=\{0,1,2,\ldots,c\}.
+$$<p>Here, state $i$ represents a situation in which exactly $i$ channels are occupied and $c-i$ channels remain available. A call arrival causes the system to move from state $i$ to state $i+1$, provided $i\lt c$. On the other hand, when any active call terminates, the system moves from state $i$ to state $i-1$.<p>Consequently, the transition rates are given by:</p>$$
+\begin{aligned}
+q_{i,i+1} &= \lambda, && 0 \leq i \lt c,\\
+q_{i,i-1} &= i\mu, && 1 \leq i \leq c.
+\end{aligned}
+$$<p>This is a finite-state birth-death process. The birth rate remains constant because call requests arrive independently of the number of occupied channels, whereas the death rate increases with the number of active calls because any one of them may terminate.<p>An important distinction arises when the system reaches state $c$. Since all communication channels are occupied, another call cannot be accommodated. The arrival is lost, and the state of the system remains unchanged. Thus, unlike an ordinary queue in which arriving customers may wait for service, this telecommunications model represents a loss system: there is no waiting room for rejected calls.<h4 id=the-poisson-process-and-call-arrivals>The Poisson Process and call arrivals</h4><p>The assumption of Poisson arrivals provides a convenient mathematical description of random call requests. Let $N(t)$ represent the number of call arrivals during an interval of length $t$. If the arrival rate is constant and equal to $\lambda$, then</p>$$
+N(t)\sim\operatorname{Poisson}(\lambda t).
+$$<p>Therefore,</p>$$
+P(N(t)=n)=
+\frac{e^{-\lambda t}(\lambda t)^n}{n!}.
+$$<p>For example, suppose that a base station receives an average of two call requests per minute. Then $\lambda=2$, and the probability of receiving exactly three call requests within the next minute is</p>$$
+\begin{aligned}
+P(N(1)=3)
+&=\frac{e^{-2}(2)^3}{3!}\\
+&=\frac{4}{3}e^{-2}\\
+&\approx0.1804.
+\end{aligned}
+$$<p>Similarly, the probability of receiving no call request during the next minute is</p>$$
+P(N(1)=0)=e^{-2}\approx0.1353.
+$$<p>The time between consecutive call arrivals follows an exponential distribution with parameter $\lambda$, while the probability of waiting more than $t$ units of time for the next arrival is</p>$$
+P(T_A>t)=e^{-\lambda t}.
+$$<p>Likewise, if an individual call has an exponentially distributed duration with parameter $\mu$, its survival probability is</p>$$
+P(T_S>t)=e^{-\mu t},
+$$<p>with expected call duration</p>$$
+E[T_S]=\frac{1}{\mu}.
+$$<p>These exponential holding times are particularly important because of their memoryless property:</p>$$
+P(T>s+t\mid T>s)=P(T>t).
+$$<p>In the context of telecommunications, this means that the remaining duration of an ongoing call does not depend on how long that call has already been active, under the exponential-duration assumption. This property allows the number of active calls alone to serve as the state variable of the Markov chain.<h4 id=the-generator-matrix-representing-channel-occupancy>The Generator Matrix: Representing channel occupancy</h4><p>Let us now consider a base station with three communication channels, so that the state space is</p>$$
+S=\{0,1,2,3\}.
+$$<p>Suppose the call arrival rate is $\lambda=2$ calls per minute and the termination rate of each individual call is $\mu=1$ per minute. The transition diagram is</p>$$
+0\underset{\mu}{\stackrel{\lambda}{\rightleftarrows}}
+1\underset{2\mu}{\stackrel{\lambda}{\rightleftarrows}}
+2\underset{3\mu}{\stackrel{\lambda}{\rightleftarrows}}3.
+$$<p>The downward transition rates are $1,2$ and $3$ respectively, because the number of active calls determines the total rate of call termination. For instance, when three calls are active, any of the three may terminate, giving a combined departure rate of $3\mu=3$.<p>The infinitesimal generator matrix $Q$ contains all these transition rates. For our four-state system,</p>$$
+Q=
+\begin{bmatrix}
+-2&2&0&0\\
+1&-3&2&0\\
+0&2&-4&2\\
+0&0&3&-3
+\end{bmatrix}.
+$$<p>The diagonal elements are obtained by taking the negative sum of all departure rates from the corresponding state. In particular, the final row contains a departure rate of $3$, but no arrival transition. This is because an arrival in state $3$ is blocked and does not change the number of active calls.<p>More generally, the generator matrix of a birth-death process has the tridiagonal structure</p>$$
+Q=
+\begin{bmatrix}
+-\lambda&\lambda&0&\cdots&0\\
+\mu&-(\lambda+\mu)&\lambda&\cdots&0\\
+0&2\mu&-(\lambda+2\mu)&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+0&0&0&c\mu&-c\mu
+\end{bmatrix},
+$$<p>where the final state has no upward transition. Its diagonal entries ensure that</p>$$
+\sum_{j=0}^{c}q_{ij}=0
+$$<p>for every state $i$.<p>For a sufficiently small time interval $h$, the transition probabilities satisfy</p>$$
+P(X(t+h)=j\mid X(t)=i)
+=q_{ij}h+o(h),\qquad i\neq j,
+$$<p>and</p>$$
+P(X(t+h)=i\mid X(t)=i)
+=1+q_{ii}h+o(h).
+$$<p>The term $o(h)$ represents quantities that become negligible relative to $h$ as $h\to0$. These expressions describe the instantaneous behaviour of the cellular system and form the basis for obtaining its transition probabilities over a finite period.<h4 id=the-kolmogorov-forward-equation-how-does-channel-occupancy-change>The Kolmogorov Forward Equation: How does channel occupancy change?</h4><p>Let</p>$$
+p_i(t)=P(X(t)=i)
+$$<p>denote the probability that exactly $i$ communication channels are occupied at time $t$. Collecting these probabilities into a row vector gives</p>$$
+p(t)=
+\begin{bmatrix}
+p_0(t)&p_1(t)&\cdots&p_c(t)
+\end{bmatrix}.
+$$<p>For a time-homogeneous CTMC, the Kolmogorov forward equation is</p>$$
+\boxed{\frac{dp(t)}{dt}=p(t)Q}.
+$$<p>For our three-channel system, substitution of the generator matrix gives</p>$$
+\begin{aligned}
+p_0'(t)&=-2p_0(t)+p_1(t),\\
+p_1'(t)&=2p_0(t)-3p_1(t)+2p_2(t),\\
+p_2'(t)&=2p_1(t)-4p_2(t)+3p_3(t),\\
+p_3'(t)&=2p_2(t)-3p_3(t).
+\end{aligned}
+$$<p>Consider the equation corresponding to state $2$:</p>$$
+p_2'(t)=2p_1(t)-4p_2(t)+3p_3(t).
+$$<p>The probability of having exactly two active calls increases when a new call arrives while the system is in state $1$, or when one of the three active calls terminates while the system is in state $3$. Conversely, it decreases when a call arrives in state $2$, or when one of the two ongoing calls terminates. The differential equation therefore represents the balance between probability entering and leaving a particular occupancy state.<p>The transition probability matrix can also be obtained through the matrix exponential:</p>$$
+P(t)=e^{Qt}.
+$$<p>If the system initially has no active calls, then</p>$$
+p(0)=
+\begin{bmatrix}
+1&0&0&0
+\end{bmatrix},
+$$<p>and its distribution after $t$ minutes is</p>$$
+p(t)=p(0)e^{Qt}.
+$$<p>This expression provides the probability of every possible channel occupancy level at a specified time. However, for network dimensioning, it is often more useful to understand the long-run probability of congestion rather than the probability at one particular instant.<h4 id=steady-state-distribution-the-long-run-behaviour-of-the-base-station>Steady-State Distribution: The long-run behaviour of the base station</h4><p>Since the state space is finite and the chain is irreducible for positive arrival and service rates, a unique stationary distribution exists. Let</p>$$
+\pi=
+\begin{bmatrix}
+\pi_0&\pi_1&\cdots&\pi_c
+\end{bmatrix}
+$$<p>denote this stationary distribution. It satisfies</p>$$
+\boxed{\pi Q=0}
+$$<p>together with the normalization condition</p>$$
+\sum_{i=0}^{c}\pi_i=1.
+$$<p>For a birth-death process, the stationary probabilities satisfy the local balance equations</p>$$
+\lambda\pi_i=(i+1)\mu\pi_{i+1}.
+$$<p>Consequently,</p>$$
+\pi_{i+1}=
+\frac{\lambda}{(i+1)\mu}\pi_i.
+$$<p>Defining the offered traffic intensity as</p>$$
+a=\frac{\lambda}{\mu},
+$$<p>we obtain recursively</p>$$
+\pi_i=\frac{a^i}{i!}\pi_0.
+$$<p>Using the normalization condition,</p>$$
+\pi_0\sum_{i=0}^{c}\frac{a^i}{i!}=1.
+$$<p>Hence,</p>$$
+\boxed{
+\pi_i=
+\frac{\dfrac{a^i}{i!}}
+{\displaystyle\sum_{j=0}^{c}\dfrac{a^j}{j!}}
+}.
+$$<p>For our example, $a=2$ and $c=3$. Therefore,</p>$$
+\pi_0=
+\frac{1}
+{1+2+\dfrac{2^2}{2!}+\dfrac{2^3}{3!}}
+=\frac{3}{19}.
+$$<p>The remaining stationary probabilities are</p>$$
+\begin{aligned}
+\pi_1&=\frac{6}{19},\\
+\pi_2&=\frac{6}{19},\\
+\pi_3&=\frac{4}{19}.
+\end{aligned}
+$$<p>Thus,</p>$$
+\boxed{
+\pi=
+\begin{bmatrix}
+\frac{3}{19}&
+\frac{6}{19}&
+\frac{6}{19}&
+\frac{4}{19}
+\end{bmatrix}
+}.
+$$<p>This distribution reveals that the base station is completely occupied approximately $21.05\%$ of the time. It also tells us that the probability of finding the system empty is approximately $15.79\%$. These values describe the long-run behaviour of the communication system, independently of its initial occupancy state.<h4 id=the-erlang-b-formula-quantifying-the-probability-of-a-blocked-call>The Erlang B Formula: Quantifying the probability of a blocked call</h4><p>The most useful consequence of this model is perhaps the ability to calculate the probability that a newly arriving call cannot be accommodated. When all $c$ channels are occupied, a new call is rejected. Therefore, the probability of a blocked call is associated with the stationary probability of state $c$.<p>Since arrivals follow a Poisson process, the PASTA property (Poisson Arrivals See Time Averages) allows us to equate the probability observed by arriving calls with the long-run time probability of the system being full. Thus,</p>$$
+P_B=\pi_c.
+$$<p>Substituting the stationary distribution gives</p>$$
+\boxed{
+P_B=
+\frac{\dfrac{a^c}{c!}}
+{\displaystyle\sum_{j=0}^{c}\dfrac{a^j}{j!}}
+}.
+$$<p>This is the Erlang B formula, one of the fundamental results of classical teletraffic theory.<p>For the three-channel system,</p>$$
+\begin{aligned}
+P_B
+&=\frac{\dfrac{2^3}{3!}}
+{1+2+\dfrac{2^2}{2!}+\dfrac{2^3}{3!}}\\
+&=\frac{4}{19}\\
+&\approx0.2105.
+\end{aligned}
+$$<p>Hence, the probability that an arriving call is blocked is approximately $21.05\%$. Equivalently, out of a sufficiently large number of call attempts, approximately 21 calls out of every 100 will be rejected under the assumptions of this model.<p>The result has a direct engineering interpretation. If a service provider considers this blocking probability too high, it may need to increase the number of available channels or reduce the traffic offered to the base station. Thus, a stationary probability obtained from a CTMC becomes a practical measure of network performance.<h4 id=effective-traffic-and-channel-utilization>Effective Traffic and Channel Utilization</h4><p>Not every arriving call is successfully accommodated. Since a proportion $P_B$ of the offered calls is blocked, the effective arrival rate is</p>$$
+\lambda_{\mathrm{eff}}=\lambda(1-P_B).
+$$<p>For our example,</p>$$
+\begin{aligned}
+\lambda_{\mathrm{eff}}
+&=2\left(1-\frac{4}{19}\right)\\
+&=\frac{30}{19}\\
+&\approx1.5789
+\end{aligned}
+$$<p>calls per minute.<p>We can also determine the average number of occupied channels from the stationary distribution:</p>$$
+L=\sum_{i=0}^{c}i\pi_i.
+$$<p>Therefore,</p>$$
+\begin{aligned}
+L
+&=0\left(\frac{3}{19}\right)
++1\left(\frac{6}{19}\right)
++2\left(\frac{6}{19}\right)
++3\left(\frac{4}{19}\right)\\
+&=\frac{30}{19}\\
+&\approx1.5789.
+\end{aligned}
+$$<p>The equality between the average number of active calls and the effective arrival rate follows from Little&rsquo;s Law, since the average call duration is $1/\mu=1$ minute:</p>$$
+L=\lambda_{\mathrm{eff}}W
+=\frac{30}{19}\times1.
+$$<p>The average channel utilization is consequently</p>$$
+U=\frac{L}{c}
+=\frac{30}{57}
+\approx0.5263.
+$$<p>Thus, approximately $52.63\%$ of the total channel capacity is occupied on average.<p>This also illustrates an important distinction between offered traffic and carried traffic. The offered traffic is $a=2$ Erlangs, whereas the carried traffic is approximately $1.5789$ Erlangs. Their difference represents the traffic lost due to insufficient channel capacity.<h4 id=final-thoughts>Final thoughts</h4><p>A cellular communication system is constantly balancing two random mechanisms: the arrival of new call requests and the termination of existing calls. Its channel occupancy changes continuously, but its behaviour can be described through a finite-state stochastic process. The Poisson Process provides a model for call arrivals, exponential distributions describe call durations, and the birth-death structure captures the movement between different occupancy levels.<p>The generator matrix records the instantaneous transition rates, while the Kolmogorov forward equation describes the evolution of the state probabilities. At equilibrium, the stationary distribution provides the long-run probability of occupying each state, and its final component gives the call blocking probability through the Erlang B formula.<p>What makes this particularly interesting is that a mathematical model involving only a few states can provide information that is directly useful in telecommunications network planning. The same framework can be extended to larger channel groups, multiple traffic classes and interconnected communication systems. In this way, Continuous-Time Markov Chains provide a mathematical connection between the randomness of individual calls and the overall performance of a cellular network.</div></article></main><footer class=site-footer><div class=site-footer__content><div class=site-footer__copyright><strong>© 2022–26</strong><div class=site-footer__credit>Made with <span class=site-footer__heart>&#9829;</span> by
+Sarbhanu</div></div><nav class=site-footer__navigation aria-label="Social media and feeds"><a class=site-footer__link href=https://www.linkedin.com/in/sarbhanub target=_blank rel="noopener noreferrer">LinkedIn
+<span class=site-footer__external-icon aria-hidden=true></span>
+</a><a class=site-footer__link href=https://github.com/sarbhanub target=_blank rel="noopener noreferrer">GitHub
+<span class=site-footer__external-icon aria-hidden=true></span>
+</a><a class=site-footer__link href=https://www.kaggle.com/sarbhanubaidya target=_blank rel="noopener noreferrer">Kaggle
+<span class=site-footer__external-icon aria-hidden=true></span>
+</a><a class="site-footer__link site-footer__rss" href=/index.xml title="RSS Feed" aria-label="RSS Feed"><img class=site-footer__rss-icon src=/icons/rss.svg alt></a></nav></div></footer></body></html>
