@@ -2,105 +2,43 @@
     "use strict";
 
     function initialize() {
-        /**
-         * Schedule layout recalculation.
-         */
-        function createScheduler(callback) {
-            let frame;
+        // Pointer-responsive colour and a subtle magnetic pull for tag links.
+        document.querySelectorAll(".tag-list__link").forEach(link => {
+            link.addEventListener("pointerenter", event => {
+                if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
-            return () => {
-                cancelAnimationFrame(frame);
-                frame = requestAnimationFrame(callback);
-            };
-        }
+                const duration = 2.4 + Math.random() * 2.4;
+                link.style.setProperty("--wobble-duration", `${duration.toFixed(2)}s`);
+            }, { passive: true });
 
-        /**
-         * Observe layout changes.
-         */
-        function observeLayout(container, callback) {
-            const scheduleUpdate = createScheduler(callback);
+            link.addEventListener("pointermove", event => {
+                if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
-            scheduleUpdate();
+                const rect = link.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
 
-            window.addEventListener("resize", scheduleUpdate, {
-                passive: true
+                const relativeX = (event.clientX - rect.left) / rect.width - 0.5;
+                const relativeY = (event.clientY - rect.top) / rect.height - 0.5;
+
+                // The cursor attracts the tag by no more than 2.5px per axis.
+                link.style.setProperty("--magnet-x", `${(relativeX * 5).toFixed(2)}px`);
+                link.style.setProperty("--magnet-y", `${(relativeY * 5).toFixed(2)}px`);
+                link.style.setProperty("--pointer-x", `${((relativeX + 0.5) * 100).toFixed(2)}%`);
+                link.style.setProperty("--pointer-y", `${((relativeY + 0.5) * 100).toFixed(2)}%`);
+            }, { passive: true });
+
+            link.addEventListener("pointerleave", () => {
+                link.style.removeProperty("--magnet-x");
+                link.style.removeProperty("--magnet-y");
+                link.style.removeProperty("--pointer-x");
+                link.style.removeProperty("--pointer-y");
+                link.style.removeProperty("--wobble-duration");
             });
-
-            if ("ResizeObserver" in window) {
-                const observer = new ResizeObserver(scheduleUpdate);
-                observer.observe(container);
-            }
-
-            if (document.fonts?.ready) {
-                document.fonts.ready.then(scheduleUpdate);
-            }
-        }
-
-        /**
-         * Tags index and post tags.
-         * Hide separators at the end of wrapped rows.
-         */
-        const tagLists = document.querySelectorAll(
-            ".terms-page__navigation .tag-list, .post-tags__list"
-        );
-
-        tagLists.forEach((list) => {
-            const items = Array.from(
-                list.querySelectorAll(
-                    ".tag-list__item, .post-tags__item"
-                )
-            );
-
-            if (!items.length) return;
-
-            function updateTagSeparators() {
-                items.forEach((item, index) => {
-                    const nextItem = items[index + 1];
-
-                    const lineEnd = !!nextItem &&
-                        nextItem.getBoundingClientRect().top >
-                        item.getBoundingClientRect().top + 1;
-
-                    item.classList.toggle("line-end", lineEnd);
-                });
-
-                items[items.length - 1].classList.remove("line-end");
-            }
-
-            observeLayout(list, updateTagSeparators);
-        });
-
-        /**
-         * Post metadata.
-         * Hide separators at the beginning of wrapped rows.
-         */
-        const metadata = document.querySelectorAll(".post-meta");
-
-        metadata.forEach((meta) => {
-            const items = Array.from(meta.children);
-
-            if (!items.length) return;
-
-            function updateMetadataSeparators() {
-                items.forEach((item, index) => {
-                    const previousItem = items[index - 1];
-
-                    const lineStart = !!previousItem &&
-                        item.getBoundingClientRect().top >
-                        previousItem.getBoundingClientRect().top + 1;
-
-                    item.classList.toggle("line-start", lineStart);
-                });
-            }
-
-            observeLayout(meta, updateMetadataSeparators);
         });
     }
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initialize, {
-            once: true
-        });
+        document.addEventListener("DOMContentLoaded", initialize, { once: true });
     } else {
         initialize();
     }
