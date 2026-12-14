@@ -1,54 +1,100 @@
-(function () {
+(() => {
+    "use strict";
+
     function initialize() {
-        var navigation = document.querySelector(
-            ".terms-page__navigation"
+        /**
+         * Schedule layout recalculation.
+         */
+        function createScheduler(callback) {
+            let frame;
+
+            return () => {
+                cancelAnimationFrame(frame);
+                frame = requestAnimationFrame(callback);
+            };
+        }
+
+        /**
+         * Observe layout changes.
+         */
+        function observeLayout(container, callback) {
+            const scheduleUpdate = createScheduler(callback);
+
+            scheduleUpdate();
+
+            window.addEventListener("resize", scheduleUpdate, {
+                passive: true
+            });
+
+            if ("ResizeObserver" in window) {
+                const observer = new ResizeObserver(scheduleUpdate);
+                observer.observe(container);
+            }
+
+            if (document.fonts?.ready) {
+                document.fonts.ready.then(scheduleUpdate);
+            }
+        }
+
+        /**
+         * Tags index and post tags.
+         * Hide separators at the end of wrapped rows.
+         */
+        const tagLists = document.querySelectorAll(
+            ".terms-page__navigation .tag-list, .post-tags__list"
         );
 
-        if (!navigation) return;
+        tagLists.forEach((list) => {
+            const items = Array.from(
+                list.querySelectorAll(
+                    ".tag-list__item, .post-tags__item"
+                )
+            );
 
-        var items = navigation.querySelectorAll(".tag-list__item");
+            if (!items.length) return;
 
-        function updateTagSeparators() {
-            for (var i = 0; i < items.length; i++) {
-                items[i].classList.remove("line-end");
+            function updateTagSeparators() {
+                items.forEach((item, index) => {
+                    const nextItem = items[index + 1];
+
+                    const lineEnd = !!nextItem &&
+                        nextItem.getBoundingClientRect().top >
+                        item.getBoundingClientRect().top + 1;
+
+                    item.classList.toggle("line-end", lineEnd);
+                });
+
+                items[items.length - 1].classList.remove("line-end");
             }
 
-            for (var i = 0; i < items.length - 1; i++) {
-                var currentLink = items[i].querySelector(
-                    ".tag-list__link"
-                );
+            observeLayout(list, updateTagSeparators);
+        });
 
-                var nextLink = items[i + 1].querySelector(
-                    ".tag-list__link"
-                );
+        /**
+         * Post metadata.
+         * Hide separators at the beginning of wrapped rows.
+         */
+        const metadata = document.querySelectorAll(".post-meta");
 
-                if (!currentLink || !nextLink) continue;
+        metadata.forEach((meta) => {
+            const items = Array.from(meta.children);
 
-                if (nextLink.offsetTop > currentLink.offsetTop) {
-                    items[i].classList.add("line-end");
-                }
+            if (!items.length) return;
+
+            function updateMetadataSeparators() {
+                items.forEach((item, index) => {
+                    const previousItem = items[index - 1];
+
+                    const lineStart = !!previousItem &&
+                        item.getBoundingClientRect().top >
+                        previousItem.getBoundingClientRect().top + 1;
+
+                    item.classList.toggle("line-start", lineStart);
+                });
             }
-        }
 
-        var frame;
-
-        function scheduleUpdate() {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(updateTagSeparators);
-        }
-
-        scheduleUpdate();
-
-        window.addEventListener("resize", scheduleUpdate);
-
-        if (window.ResizeObserver) {
-            var observer = new ResizeObserver(scheduleUpdate);
-            observer.observe(navigation);
-        }
-
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(scheduleUpdate);
-        }
+            observeLayout(meta, updateMetadataSeparators);
+        });
     }
 
     if (document.readyState === "loading") {
