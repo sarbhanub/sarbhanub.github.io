@@ -295,6 +295,7 @@ $$&lt;p&gt;In other words, there is approximately a $55.07\%$ probability of at 
 &lt;h3 id="from-poisson-processes-to-ctmc"&gt;From Poisson Processes to CTMC&lt;/h3&gt;
 &lt;p&gt;A Poisson Process counts random events occurring over time. A Continuous-Time Markov Chain describes how a system changes its state as these events occur.&lt;/p&gt;
 &lt;p&gt;Let&amp;rsquo;s extend our delivery example. Suppose the transition rates between the states are:&lt;/p&gt;
+&lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -317,7 +318,7 @@ $$&lt;p&gt;In other words, there is approximately a $55.07\%$ probability of at 
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;These rates are hypothetical and are chosen simply to illustrate the mathematics.&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;These rates are hypothetical and are chosen simply to illustrate the mathematics.&lt;/p&gt;
 &lt;p&gt;Since the waiting time in each state follows an exponential distribution, the expected time spent in each state is the reciprocal of its transition rate. Thus:&lt;/p&gt;
 $$
 \begin{aligned}
@@ -401,6 +402,7 @@ p(2)=
 0.2019&amp;0.2224&amp;0.3776&amp;0.1982
 \end{bmatrix}
 $$&lt;p&gt;The entries correspond to the following probabilities:&lt;/p&gt;
+&lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -427,7 +429,7 @@ $$&lt;p&gt;The entries correspond to the following probabilities:&lt;/p&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Think about that for a moment. Even though the package started at the warehouse, there is approximately a $19.82\%$ probability that it has already been delivered after two hours. At the same time, there is still approximately a $20.19\%$ probability that it hasn&amp;rsquo;t even left the warehouse!&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Think about that for a moment. Even though the package started at the warehouse, there is approximately a $19.82\%$ probability that it has already been delivered after two hours. At the same time, there is still approximately a $20.19\%$ probability that it hasn&amp;rsquo;t even left the warehouse!&lt;/p&gt;
 &lt;p&gt;This is the advantage of modelling the process probabilistically. Rather than predicting one particular outcome, we obtain a distribution over all possible states.&lt;/p&gt;
 &lt;h3 id="the-kolmogorov-forward-equation-watching-probabilities-flow"&gt;The Kolmogorov Forward Equation: Watching probabilities flow&lt;/h3&gt;
 &lt;p&gt;We have calculated the probabilities at a particular instant. But what if we want to understand how these probabilities change continuously? This brings us to the Kolmogorov forward equation:&lt;/p&gt;
@@ -530,6 +532,7 @@ $$&lt;p&gt;Both satisfy the same constraint, but the value of exploration is ver
 &lt;p&gt;The problem is that we don&amp;rsquo;t know which situation we&amp;rsquo;re in.&lt;/p&gt;
 &lt;h3 id="the-problem-with-picking-the-winner"&gt;The Problem With Picking the Winner&lt;/h3&gt;
 &lt;p&gt;Suppose we play each option 10 times and obtain:&lt;/p&gt;
+&lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -572,9 +575,10 @@ $$&lt;p&gt;Both satisfy the same constraint, but the value of exploration is ver
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Option 5 looks like the winner, but 10 observations are not enough to know whether its underlying expected payout is actually higher or whether we have simply observed a favorable sequence of outcomes.&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Option 5 looks like the winner, but 10 observations are not enough to know whether its underlying expected payout is actually higher or whether we have simply observed a favorable sequence of outcomes.&lt;/p&gt;
 &lt;p&gt;We therefore have two competing uses for the remaining bankroll. We can exploit the information we have and play the option that currently looks best, or we can spend some of the bankroll collecting additional information.&lt;/p&gt;
 &lt;p&gt;A simple approach would be to choose an exploration budget in advance. For example, we could spend &lt;span class="currency"&gt;$&lt;/span&gt;20 on each option, for a total of &lt;span class="currency"&gt;$&lt;/span&gt;100, and then use the remaining &lt;span class="currency"&gt;$&lt;/span&gt;900 on the option with the highest observed return. We could compare this with other fixed budgets:&lt;/p&gt;
+&lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -611,7 +615,7 @@ $$&lt;p&gt;Both satisfy the same constraint, but the value of exploration is ver
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;p&gt;Monte Carlo simulation could compare the average final bankroll produced by these strategies. But this immediately raises another question: why should the exploration budget be fixed in advance?&lt;/p&gt;
+&lt;/div&gt;&lt;p&gt;Monte Carlo simulation could compare the average final bankroll produced by these strategies. But this immediately raises another question: why should the exploration budget be fixed in advance?&lt;/p&gt;
 &lt;p&gt;If the evidence after &lt;span class="currency"&gt;$&lt;/span&gt;40 strongly favors one option, continuing to explore may be wasteful. If the evidence is still ambiguous after &lt;span class="currency"&gt;$&lt;/span&gt;200, stopping simply because the predetermined budget has been exhausted may also be wasteful.&lt;/p&gt;
 &lt;p&gt;Ideally, the decision to explore should depend on the information accumulated so far.&lt;/p&gt;
 &lt;h3 id="what-can-we-infer-from-the-data"&gt;What Can We Infer From the Data?&lt;/h3&gt;
