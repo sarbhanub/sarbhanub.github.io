@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sarbhanu Baidya</title><link>https://sarbhanub.github.io/</link><description>An engineer by training, a statistician by curiosity and a builder at heart. I’m interested in the ideas behind things, the mathematics beneath them and the challenge of turning abstract thinking into something tangible. Always exploring, questioning and learning along the way.</description><language>en-US</language><managingEditor>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</managingEditor><webMaster>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</webMaster><lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://sarbhanub.github.io/tags/linkedin/rss.xml" rel="self" type="application/rss+xml"/><item><title>Why can't your phone call get through?</title><link>https://sarbhanub.github.io/blog/why-cant-your-call-get-through/</link><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><author>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</author><guid isPermaLink="true">https://sarbhanub.github.io/blog/why-cant-your-call-get-through/</guid><description>&lt;figure&gt;&lt;img src="https://sarbhanub.github.io/blog/why-cant-your-call-get-through/assets/image/russ-lee-med.webp"
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Sarbhanu Baidya</title><link>https://sarbhanub.github.io/</link><description>I’m Sarbhanu Baidya, an engineer turned statistician at the Indian Statistical Institute, Kolkata. I make systems work and breathe statistics.</description><language>en-US</language><managingEditor>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</managingEditor><webMaster>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</webMaster><lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://sarbhanub.github.io/tags/linkedin/rss.xml" rel="self" type="application/rss+xml"/><item><title>Why can't your phone call get through?</title><link>https://sarbhanub.github.io/blog/why-cant-your-call-get-through/</link><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><author>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</author><guid isPermaLink="true">https://sarbhanub.github.io/blog/why-cant-your-call-get-through/</guid><description>&lt;figure&gt;&lt;img src="https://sarbhanub.github.io/blog/why-cant-your-call-get-through/assets/image/russ-lee-med.webp"
 alt="A cell tower in a green valley"&gt;&lt;figcaption&gt;
 &lt;p&gt;Photo by Russ L. on &lt;a href="https://unsplash.com/photos/a-communication-tower-on-a-green-hill-cloudy-sky-9MkZQzFqLO8"&gt;Unsplash&lt;/a&gt;.&lt;/p&gt;
 &lt;/figcaption&gt;
@@ -14,8 +14,8 @@ $$&lt;p&gt;Here, state $i$ represents a situation in which exactly $i$ channels 
 &lt;p&gt;Consequently, the transition rates are given by:&lt;/p&gt;
 $$
 \begin{aligned}
-q_{i,i+1} &amp;= \lambda, &amp;&amp; 0 \leq i \lt c,\\
-q_{i,i-1} &amp;= i\mu, &amp;&amp; 1 \leq i \leq c.
+q_{i,i+1} &amp;amp;= \lambda, &amp;amp;&amp;amp; 0 \leq i \lt c,\\
+q_{i,i-1} &amp;amp;= i\mu, &amp;amp;&amp;amp; 1 \leq i \leq c.
 \end{aligned}
 $$&lt;p&gt;This is a finite-state birth-death process. The birth rate remains constant because call requests arrive independently of the number of occupied channels, whereas the death rate increases with the number of active calls because any one of them may terminate.&lt;/p&gt;
 &lt;p&gt;An important distinction arises when the system reaches state $c$. Since all communication channels are occupied, another call cannot be accommodated. The arrival is lost, and the state of the system remains unchanged. Thus, unlike an ordinary queue in which arriving customers may wait for service, this telecommunications model represents a loss system: there is no waiting room for rejected calls.&lt;/p&gt;
@@ -31,25 +31,25 @@ $$&lt;p&gt;For example, suppose that a base station receives an average of two c
 $$
 \begin{aligned}
 P(N(1)=3)
-&amp;=\frac{e^{-2}(2)^3}{3!}\\
-&amp;=\frac{4}{3}e^{-2}\\
-&amp;\approx0.1804.
+&amp;amp;=\frac{e^{-2}(2)^3}{3!}\\
+&amp;amp;=\frac{4}{3}e^{-2}\\
+&amp;amp;\approx0.1804.
 \end{aligned}
 $$&lt;p&gt;Similarly, the probability of receiving no call request during the next minute is&lt;/p&gt;
 $$
 P(N(1)=0)=e^{-2}\approx0.1353.
 $$&lt;p&gt;The time between consecutive call arrivals follows an exponential distribution with parameter $\lambda$, while the probability of waiting more than $t$ units of time for the next arrival is&lt;/p&gt;
 $$
-P(T_A&gt;t)=e^{-\lambda t}.
+P(T_A&amp;gt;t)=e^{-\lambda t}.
 $$&lt;p&gt;Likewise, if an individual call has an exponentially distributed duration with parameter $\mu$, its survival probability is&lt;/p&gt;
 $$
-P(T_S&gt;t)=e^{-\mu t},
+P(T_S&amp;gt;t)=e^{-\mu t},
 $$&lt;p&gt;with expected call duration&lt;/p&gt;
 $$
 E[T_S]=\frac{1}{\mu}.
 $$&lt;p&gt;These exponential holding times are particularly important because of their memoryless property:&lt;/p&gt;
 $$
-P(T&gt;s+t\mid T&gt;s)=P(T&gt;t).
+P(T&amp;gt;s+t\mid T&amp;gt;s)=P(T&amp;gt;t).
 $$&lt;p&gt;In the context of telecommunications, this means that the remaining duration of an ongoing call does not depend on how long that call has already been active, under the exponential-duration assumption. This property allows the number of active calls alone to serve as the state variable of the Markov chain.&lt;/p&gt;
 &lt;h4 id="the-generator-matrix-representing-channel-occupancy"&gt;The Generator Matrix: Representing channel occupancy&lt;/h4&gt;
 &lt;p&gt;Let us now consider a base station with three communication channels, so that the state space is&lt;/p&gt;
@@ -65,21 +65,21 @@ $$&lt;p&gt;The downward transition rates are $1,2$ and $3$ respectively, because
 $$
 Q=
 \begin{bmatrix}
--2&amp;2&amp;0&amp;0\\
-1&amp;-3&amp;2&amp;0\\
-0&amp;2&amp;-4&amp;2\\
-0&amp;0&amp;3&amp;-3
+-2&amp;amp;2&amp;amp;0&amp;amp;0\\
+1&amp;amp;-3&amp;amp;2&amp;amp;0\\
+0&amp;amp;2&amp;amp;-4&amp;amp;2\\
+0&amp;amp;0&amp;amp;3&amp;amp;-3
 \end{bmatrix}.
 $$&lt;p&gt;The diagonal elements are obtained by taking the negative sum of all departure rates from the corresponding state. In particular, the final row contains a departure rate of $3$, but no arrival transition. This is because an arrival in state $3$ is blocked and does not change the number of active calls.&lt;/p&gt;
 &lt;p&gt;More generally, the generator matrix of a birth-death process has the tridiagonal structure&lt;/p&gt;
 $$
 Q=
 \begin{bmatrix}
--\lambda&amp;\lambda&amp;0&amp;\cdots&amp;0\\
-\mu&amp;-(\lambda+\mu)&amp;\lambda&amp;\cdots&amp;0\\
-0&amp;2\mu&amp;-(\lambda+2\mu)&amp;\cdots&amp;0\\
-\vdots&amp;\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-0&amp;0&amp;0&amp;c\mu&amp;-c\mu
+-\lambda&amp;amp;\lambda&amp;amp;0&amp;amp;\cdots&amp;amp;0\\
+\mu&amp;amp;-(\lambda+\mu)&amp;amp;\lambda&amp;amp;\cdots&amp;amp;0\\
+0&amp;amp;2\mu&amp;amp;-(\lambda+2\mu)&amp;amp;\cdots&amp;amp;0\\
+\vdots&amp;amp;\vdots&amp;amp;\vdots&amp;amp;\ddots&amp;amp;\vdots\\
+0&amp;amp;0&amp;amp;0&amp;amp;c\mu&amp;amp;-c\mu
 \end{bmatrix},
 $$&lt;p&gt;where the final state has no upward transition. Its diagonal entries ensure that&lt;/p&gt;
 $$
@@ -102,7 +102,7 @@ $$&lt;p&gt;denote the probability that exactly $i$ communication channels are oc
 $$
 p(t)=
 \begin{bmatrix}
-p_0(t)&amp;p_1(t)&amp;\cdots&amp;p_c(t)
+p_0(t)&amp;amp;p_1(t)&amp;amp;\cdots&amp;amp;p_c(t)
 \end{bmatrix}.
 $$&lt;p&gt;For a time-homogeneous CTMC, the Kolmogorov forward equation is&lt;/p&gt;
 $$
@@ -110,10 +110,10 @@ $$
 $$&lt;p&gt;For our three-channel system, substitution of the generator matrix gives&lt;/p&gt;
 $$
 \begin{aligned}
-p_0'(t)&amp;=-2p_0(t)+p_1(t),\\
-p_1'(t)&amp;=2p_0(t)-3p_1(t)+2p_2(t),\\
-p_2'(t)&amp;=2p_1(t)-4p_2(t)+3p_3(t),\\
-p_3'(t)&amp;=2p_2(t)-3p_3(t).
+p_0'(t)&amp;amp;=-2p_0(t)+p_1(t),\\
+p_1'(t)&amp;amp;=2p_0(t)-3p_1(t)+2p_2(t),\\
+p_2'(t)&amp;amp;=2p_1(t)-4p_2(t)+3p_3(t),\\
+p_3'(t)&amp;amp;=2p_2(t)-3p_3(t).
 \end{aligned}
 $$&lt;p&gt;Consider the equation corresponding to state $2$:&lt;/p&gt;
 $$
@@ -126,7 +126,7 @@ $$&lt;p&gt;If the system initially has no active calls, then&lt;/p&gt;
 $$
 p(0)=
 \begin{bmatrix}
-1&amp;0&amp;0&amp;0
+1&amp;amp;0&amp;amp;0&amp;amp;0
 \end{bmatrix},
 $$&lt;p&gt;and its distribution after $t$ minutes is&lt;/p&gt;
 $$
@@ -137,7 +137,7 @@ $$&lt;p&gt;This expression provides the probability of every possible channel oc
 $$
 \pi=
 \begin{bmatrix}
-\pi_0&amp;\pi_1&amp;\cdots&amp;\pi_c
+\pi_0&amp;amp;\pi_1&amp;amp;\cdots&amp;amp;\pi_c
 \end{bmatrix}
 $$&lt;p&gt;denote this stationary distribution. It satisfies&lt;/p&gt;
 $$
@@ -177,18 +177,18 @@ $$
 $$&lt;p&gt;The remaining stationary probabilities are&lt;/p&gt;
 $$
 \begin{aligned}
-\pi_1&amp;=\frac{6}{19},\\
-\pi_2&amp;=\frac{6}{19},\\
-\pi_3&amp;=\frac{4}{19}.
+\pi_1&amp;amp;=\frac{6}{19},\\
+\pi_2&amp;amp;=\frac{6}{19},\\
+\pi_3&amp;amp;=\frac{4}{19}.
 \end{aligned}
 $$&lt;p&gt;Thus,&lt;/p&gt;
 $$
 \boxed{
 \pi=
 \begin{bmatrix}
-\frac{3}{19}&amp;
-\frac{6}{19}&amp;
-\frac{6}{19}&amp;
+\frac{3}{19}&amp;amp;
+\frac{6}{19}&amp;amp;
+\frac{6}{19}&amp;amp;
 \frac{4}{19}
 \end{bmatrix}
 }.
@@ -210,10 +210,10 @@ $$&lt;p&gt;This is the Erlang B formula, one of the fundamental results of class
 $$
 \begin{aligned}
 P_B
-&amp;=\frac{\dfrac{2^3}{3!}}
+&amp;amp;=\frac{\dfrac{2^3}{3!}}
 {1+2+\dfrac{2^2}{2!}+\dfrac{2^3}{3!}}\\
-&amp;=\frac{4}{19}\\
-&amp;\approx0.2105.
+&amp;amp;=\frac{4}{19}\\
+&amp;amp;\approx0.2105.
 \end{aligned}
 $$&lt;p&gt;Hence, the probability that an arriving call is blocked is approximately $21.05\%$. Equivalently, out of a sufficiently large number of call attempts, approximately 21 calls out of every 100 will be rejected under the assumptions of this model.&lt;/p&gt;
 &lt;p&gt;The result has a direct engineering interpretation. If a service provider considers this blocking probability too high, it may need to increase the number of available channels or reduce the traffic offered to the base station. Thus, a stationary probability obtained from a CTMC becomes a practical measure of network performance.&lt;/p&gt;
@@ -225,9 +225,9 @@ $$&lt;p&gt;For our example,&lt;/p&gt;
 $$
 \begin{aligned}
 \lambda_{\mathrm{eff}}
-&amp;=2\left(1-\frac{4}{19}\right)\\
-&amp;=\frac{30}{19}\\
-&amp;\approx1.5789
+&amp;amp;=2\left(1-\frac{4}{19}\right)\\
+&amp;amp;=\frac{30}{19}\\
+&amp;amp;\approx1.5789
 \end{aligned}
 $$&lt;p&gt;calls per minute.&lt;/p&gt;
 &lt;p&gt;We can also determine the average number of occupied channels from the stationary distribution:&lt;/p&gt;
@@ -237,12 +237,12 @@ $$&lt;p&gt;Therefore,&lt;/p&gt;
 $$
 \begin{aligned}
 L
-&amp;=0\left(\frac{3}{19}\right)
+&amp;amp;=0\left(\frac{3}{19}\right)
 +1\left(\frac{6}{19}\right)
 +2\left(\frac{6}{19}\right)
 +3\left(\frac{4}{19}\right)\\
-&amp;=\frac{30}{19}\\
-&amp;\approx1.5789.
+&amp;amp;=\frac{30}{19}\\
+&amp;amp;\approx1.5789.
 \end{aligned}
 $$&lt;p&gt;The equality between the average number of active calls and the effective arrival rate follows from Little&amp;rsquo;s Law, since the average call duration is $1/\mu=1$ minute:&lt;/p&gt;
 $$
@@ -283,14 +283,14 @@ $$&lt;p&gt;Now, what is the probability that no assignment opportunity occurs du
 $$
 \begin{aligned}
 P(N(1)=0)
-&amp;=\frac{e^{-0.8}(0.8)^0}{0!}\\
-&amp;=e^{-0.8}\\
-&amp;\approx0.4493
+&amp;amp;=\frac{e^{-0.8}(0.8)^0}{0!}\\
+&amp;amp;=e^{-0.8}\\
+&amp;amp;\approx0.4493
 \end{aligned}
 $$&lt;p&gt;Thus, there is approximately a $44.93\%$ probability that no assignment opportunity occurs during the next hour. Consequently, the probability of at least one opportunity is:&lt;/p&gt;
 $$
 P(N(1)\geq1)=1-e^{-0.8}\approx0.5507
-$$&lt;p&gt;In other words, there is approximately a $55.07\%$ probability of at least one assignment opportunity within an hour. But there is another interesting connection. The waiting time until the first event of a Poisson Process follows an exponential distribution. If $T$ denotes the waiting time until the first assignment opportunity, then: $P(T&gt;t)=e^{-0.8t}$&lt;/p&gt;
+$$&lt;p&gt;In other words, there is approximately a $55.07\%$ probability of at least one assignment opportunity within an hour. But there is another interesting connection. The waiting time until the first event of a Poisson Process follows an exponential distribution. If $T$ denotes the waiting time until the first assignment opportunity, then: $P(T&amp;gt;t)=e^{-0.8t}$&lt;/p&gt;
 &lt;p&gt;This connection is important because exponentially distributed holding times are fundamental to Continuous Time Markov Chains (CTMC).&lt;/p&gt;
 &lt;h3 id="from-poisson-processes-to-ctmc"&gt;From Poisson Processes to CTMC&lt;/h3&gt;
 &lt;p&gt;A Poisson Process counts random events occurring over time. A Continuous-Time Markov Chain describes how a system changes its state as these events occur.&lt;/p&gt;
@@ -299,39 +299,40 @@ $$&lt;p&gt;In other words, there is approximately a $55.07\%$ probability of at 
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th style="text-align: left"&gt;Transition&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Rate per hour&lt;/th&gt;
+&lt;th class="table-cell table-cell--left"&gt;Transition&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Rate per hour&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;Warehouse to Assigned&lt;/td&gt;
-&lt;td style="text-align: right"&gt;0.8&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;Warehouse to Assigned&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;0.8&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;Assigned to In transit&lt;/td&gt;
-&lt;td style="text-align: right"&gt;1.2&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;Assigned to In transit&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;1.2&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;In transit to Delivered&lt;/td&gt;
-&lt;td style="text-align: right"&gt;0.5&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;In transit to Delivered&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;0.5&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;&lt;p&gt;These rates are hypothetical and are chosen simply to illustrate the mathematics.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;These rates are hypothetical and are chosen simply to illustrate the mathematics.&lt;/p&gt;
 &lt;p&gt;Since the waiting time in each state follows an exponential distribution, the expected time spent in each state is the reciprocal of its transition rate. Thus:&lt;/p&gt;
 $$
 \begin{aligned}
-E[T_W]&amp;=\frac{1}{0.8}=1.25,\\
-E[T_A]&amp;=\frac{1}{1.2}\approx0.8333,\\
-E[T_T]&amp;=\frac{1}{0.5}=2.
+E[T_W]&amp;amp;=\frac{1}{0.8}=1.25,\\
+E[T_A]&amp;amp;=\frac{1}{1.2}\approx0.8333,\\
+E[T_T]&amp;amp;=\frac{1}{0.5}=2.
 \end{aligned}
 $$&lt;p&gt;Since the package must pass through all three stages, its expected delivery time is:&lt;/p&gt;
 $$
 \begin{aligned}
 E[T_D]
-&amp;=1.25+0.8333+2\\
-&amp;\approx4.0833\text{ hours}.
+&amp;amp;=1.25+0.8333+2\\
+&amp;amp;\approx4.0833\text{ hours}.
 \end{aligned}
 $$&lt;p&gt;So, under our simplified model, the expected time from the warehouse to successful delivery is approximately 4.08 hours. Of course, an expected value does not tell us where the package is likely to be at a particular instant. For that, we need to describe the transitions collectively.&lt;/p&gt;
 &lt;h3 id="the-generator-matrix-the-dna-of-a-ctmc"&gt;The Generator Matrix: The DNA of a CTMC&lt;/h3&gt;
@@ -339,10 +340,10 @@ $$&lt;p&gt;So, under our simplified model, the expected time from the warehouse 
 $$
 G=
 \begin{bmatrix}
-g_{11}&amp;g_{12}&amp;\cdots&amp;g_{1n}\\
-g_{21}&amp;g_{22}&amp;\cdots&amp;g_{2n}\\
-\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\
-g_{n1}&amp;g_{n2}&amp;\cdots&amp;g_{nn}
+g_{11}&amp;amp;g_{12}&amp;amp;\cdots&amp;amp;g_{1n}\\
+g_{21}&amp;amp;g_{22}&amp;amp;\cdots&amp;amp;g_{2n}\\
+\vdots&amp;amp;\vdots&amp;amp;\ddots&amp;amp;\vdots\\
+g_{n1}&amp;amp;g_{n2}&amp;amp;\cdots&amp;amp;g_{nn}
 \end{bmatrix}
 $$&lt;p&gt;For distinct states $i$ and $j$, the off-diagonal entry $g_{ij}$ represents the transition rate from state $i$ to state $j$:&lt;/p&gt;
 $$
@@ -361,12 +362,12 @@ $$
 G=
 \left[
 \begin{array}{c|cccc}
-&amp; W &amp; A &amp; T &amp; D\\
+&amp;amp; W &amp;amp; A &amp;amp; T &amp;amp; D\\
 \hline
-W &amp; -0.8 &amp; 0.8 &amp; 0 &amp; 0\\
-A &amp; 0 &amp; -1.2 &amp; 1.2 &amp; 0\\
-T &amp; 0 &amp; 0 &amp; -0.5 &amp; 0.5\\
-D &amp; 0 &amp; 0 &amp; 0 &amp; 0
+W &amp;amp; -0.8 &amp;amp; 0.8 &amp;amp; 0 &amp;amp; 0\\
+A &amp;amp; 0 &amp;amp; -1.2 &amp;amp; 1.2 &amp;amp; 0\\
+T &amp;amp; 0 &amp;amp; 0 &amp;amp; -0.5 &amp;amp; 0.5\\
+D &amp;amp; 0 &amp;amp; 0 &amp;amp; 0 &amp;amp; 0
 \end{array}
 \right]
 $$&lt;p&gt;The off-diagonal entries represent the transition rates from one state to another, while the diagonal entries represent the negative total rate of leaving each state. For example, $g_{12}=0.8$ represents the rate at which a package moves from the warehouse to the assigned state. Similarly, $g_{23}=1.2$ represents the rate of moving from assigned to in transit.&lt;/p&gt;
@@ -390,7 +391,7 @@ $$&lt;p&gt;This tells us the probability that a package starting in state $i$ wi
 $$
 p(0)=
 \begin{bmatrix}
-1&amp;0&amp;0&amp;0
+1&amp;amp;0&amp;amp;0&amp;amp;0
 \end{bmatrix}
 $$&lt;p&gt;After two hours:&lt;/p&gt;
 $$
@@ -399,37 +400,38 @@ $$&lt;p&gt;Evaluating the matrix exponential gives approximately:&lt;/p&gt;
 $$
 p(2)=
 \begin{bmatrix}
-0.2019&amp;0.2224&amp;0.3776&amp;0.1982
+0.2019&amp;amp;0.2224&amp;amp;0.3776&amp;amp;0.1982
 \end{bmatrix}
 $$&lt;p&gt;The entries correspond to the following probabilities:&lt;/p&gt;
 &lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th style="text-align: left"&gt;Package state&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Probability after 2 hours&lt;/th&gt;
+&lt;th class="table-cell table-cell--left"&gt;Package state&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Probability after 2 hours&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;At warehouse&lt;/td&gt;
-&lt;td style="text-align: right"&gt;20.19%&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;At warehouse&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;20.19%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;Assigned to courier&lt;/td&gt;
-&lt;td style="text-align: right"&gt;22.24%&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;Assigned to courier&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;22.24%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;In transit&lt;/td&gt;
-&lt;td style="text-align: right"&gt;37.76%&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;In transit&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;37.76%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: left"&gt;Delivered&lt;/td&gt;
-&lt;td style="text-align: right"&gt;19.82%&lt;/td&gt;
+&lt;td class="table-cell table-cell--left"&gt;Delivered&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;19.82%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;&lt;p&gt;Think about that for a moment. Even though the package started at the warehouse, there is approximately a $19.82\%$ probability that it has already been delivered after two hours. At the same time, there is still approximately a $20.19\%$ probability that it hasn&amp;rsquo;t even left the warehouse!&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Think about that for a moment. Even though the package started at the warehouse, there is approximately a $19.82\%$ probability that it has already been delivered after two hours. At the same time, there is still approximately a $20.19\%$ probability that it hasn&amp;rsquo;t even left the warehouse!&lt;/p&gt;
 &lt;p&gt;This is the advantage of modelling the process probabilistically. Rather than predicting one particular outcome, we obtain a distribution over all possible states.&lt;/p&gt;
 &lt;h3 id="the-kolmogorov-forward-equation-watching-probabilities-flow"&gt;The Kolmogorov Forward Equation: Watching probabilities flow&lt;/h3&gt;
 &lt;p&gt;We have calculated the probabilities at a particular instant. But what if we want to understand how these probabilities change continuously? This brings us to the Kolmogorov forward equation:&lt;/p&gt;
@@ -441,10 +443,10 @@ $$
 $$&lt;p&gt;Substituting our generator matrix gives:&lt;/p&gt;
 $$
 \begin{aligned}
-p_W'(t)&amp;=-0.8p_W(t),\\
-p_A'(t)&amp;=0.8p_W(t)-1.2p_A(t),\\
-p_T'(t)&amp;=1.2p_A(t)-0.5p_T(t),\\
-p_D'(t)&amp;=0.5p_T(t).
+p_W'(t)&amp;amp;=-0.8p_W(t),\\
+p_A'(t)&amp;amp;=0.8p_W(t)-1.2p_A(t),\\
+p_T'(t)&amp;amp;=1.2p_A(t)-0.5p_T(t),\\
+p_D'(t)&amp;amp;=0.5p_T(t).
 \end{aligned}
 $$&lt;p&gt;Consider the third equation:&lt;/p&gt;
 $$
@@ -465,10 +467,10 @@ $$
 $$&lt;p&gt;Our system of equations is therefore:&lt;/p&gt;
 $$
 \begin{aligned}
-h_W'(t)&amp;=0.8[h_A(t)-h_W(t)],\\
-h_A'(t)&amp;=1.2[h_T(t)-h_A(t)],\\
-h_T'(t)&amp;=0.5[h_D(t)-h_T(t)],\\
-h_D'(t)&amp;=0.
+h_W'(t)&amp;amp;=0.8[h_A(t)-h_W(t)],\\
+h_A'(t)&amp;amp;=1.2[h_T(t)-h_A(t)],\\
+h_T'(t)&amp;amp;=0.5[h_D(t)-h_T(t)],\\
+h_D'(t)&amp;amp;=0.
 \end{aligned}
 $$&lt;p&gt;The initial conditions are:&lt;/p&gt;
 $$
@@ -478,18 +480,18 @@ $$&lt;p&gt;The reasoning is simple. If the package starts at the warehouse, in t
 $$
 \begin{aligned}
 h_W(t)=1
-&amp;-\frac{32}{7}e^{-0.5t}\\
-&amp;+5e^{-0.8t}\\
-&amp;-\frac{10}{7}e^{-1.2t}.
+&amp;amp;-\frac{32}{7}e^{-0.5t}\\
+&amp;amp;+5e^{-0.8t}\\
+&amp;amp;-\frac{10}{7}e^{-1.2t}.
 \end{aligned}
 $$&lt;p&gt;Now substitute $t=2$:&lt;/p&gt;
 $$
 \begin{aligned}
 h_W(2)
-={}&amp;1-\frac{32}{7}e^{-1}\\
-&amp;+5e^{-1.6}\\
-&amp;-\frac{10}{7}e^{-2.4}\\
-\approx{}&amp;0.1982.
+={}&amp;amp;1-\frac{32}{7}e^{-1}\\
+&amp;amp;+5e^{-1.6}\\
+&amp;amp;-\frac{10}{7}e^{-2.4}\\
+\approx{}&amp;amp;0.1982.
 \end{aligned}
 $$&lt;p&gt;Therefore, there is approximately a $19.82\%$ probability that a package starting at the warehouse will be in the delivered state after two hours. This is exactly the probability we obtained from the delivered state entry of the transition probability matrix, from another perspective.&lt;/p&gt;
 &lt;p&gt;The forward equation describes how the probability distribution evolves from an initial distribution. The backward equation describes how the probability of a future outcome depends on the starting state. Both offer different ways of looking at the same stochastic system.&lt;/p&gt;
@@ -512,10 +514,14 @@ alt="Casino room filled with slot machines"&gt;&lt;figcaption&gt;
 &lt;p&gt;Photo by Cindy F. on &lt;a href="https://unsplash.com/photos/a-casino-room-filled-with-lots-of-slot-machines-fgwlWRwRf5g"&gt;Unsplash&lt;/a&gt;.&lt;/p&gt;
 &lt;/figcaption&gt;
 &lt;/figure&gt;
-&lt;p&gt;Imagine you&amp;rsquo;re in Vegas with &lt;span class="currency"&gt;$&lt;/span&gt;1000 in hand. In front of you is a slot machine. Every time you play, you can choose one of five options:&lt;/p&gt;
+&lt;p&gt;Imagine you&amp;rsquo;re in Vegas with &lt;span class="currency"&gt;$&lt;/span&gt;
+1000 in hand. In front of you is a slot machine. Every time you play, you can choose one of five options:&lt;/p&gt;
 $$
 [S1\ |\ S2\ |\ S3\ |\ S4\ |\ S5]
-$$&lt;p&gt;You don&amp;rsquo;t know which option is better or worse. You don&amp;rsquo;t know their individual probabilities or payout distributions. All you know is that if you randomly choose one of the five options for a &lt;span class="currency"&gt;$&lt;/span&gt;1 play, the expected payout is &lt;span class="currency"&gt;$&lt;/span&gt;$x$. So, how should you use your &lt;span class="currency"&gt;$&lt;/span&gt;1000?&lt;/p&gt;
+$$&lt;p&gt;You don&amp;rsquo;t know which option is better or worse. You don&amp;rsquo;t know their individual probabilities or payout distributions. All you know is that if you randomly choose one of the five options for a &lt;span class="currency"&gt;$&lt;/span&gt;
+1 play, the expected payout is &lt;span class="currency"&gt;$&lt;/span&gt;
+$x$. So, how should you use your &lt;span class="currency"&gt;$&lt;/span&gt;
+1000?&lt;/p&gt;
 &lt;p&gt;You could divide it equally among the five options. You could spend some of it testing the options and then put the remaining money on whichever one looks best, or you could continue experimenting throughout the game.&lt;/p&gt;
 &lt;p&gt;This looks like a standard exploration-exploitation problem, but there is a more fundamental statistical question that comes first: &lt;strong&gt;is the information we have enough to determine an optimal strategy?&lt;/strong&gt;&lt;/p&gt;
 &lt;h3 id="the-game"&gt;The Game&lt;/h3&gt;
@@ -536,90 +542,123 @@ $$&lt;p&gt;Both satisfy the same constraint, but the value of exploration is ver
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th style="text-align: right"&gt;Option&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Played&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Returned&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Observed return&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Option&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Played&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Returned&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Observed return&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;1&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;8&lt;/td&gt;
-&lt;td style="text-align: right"&gt;80%&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;1&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+8&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;80%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;2&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;11&lt;/td&gt;
-&lt;td style="text-align: right"&gt;110%&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;2&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+11&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;110%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;3&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;9&lt;/td&gt;
-&lt;td style="text-align: right"&gt;90%&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;3&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+9&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;90%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;4&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;7&lt;/td&gt;
-&lt;td style="text-align: right"&gt;70%&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;4&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+7&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;70%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;5&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;18&lt;/td&gt;
-&lt;td style="text-align: right"&gt;180%&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;5&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+18&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;180%&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;&lt;p&gt;Option 5 looks like the winner, but 10 observations are not enough to know whether its underlying expected payout is actually higher or whether we have simply observed a favorable sequence of outcomes.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Option 5 looks like the winner, but 10 observations are not enough to know whether its underlying expected payout is actually higher or whether we have simply observed a favorable sequence of outcomes.&lt;/p&gt;
 &lt;p&gt;We therefore have two competing uses for the remaining bankroll. We can exploit the information we have and play the option that currently looks best, or we can spend some of the bankroll collecting additional information.&lt;/p&gt;
-&lt;p&gt;A simple approach would be to choose an exploration budget in advance. For example, we could spend &lt;span class="currency"&gt;$&lt;/span&gt;20 on each option, for a total of &lt;span class="currency"&gt;$&lt;/span&gt;100, and then use the remaining &lt;span class="currency"&gt;$&lt;/span&gt;900 on the option with the highest observed return. We could compare this with other fixed budgets:&lt;/p&gt;
+&lt;p&gt;A simple approach would be to choose an exploration budget in advance. For example, we could spend &lt;span class="currency"&gt;$&lt;/span&gt;
+20 on each option, for a total of &lt;span class="currency"&gt;$&lt;/span&gt;
+100, and then use the remaining &lt;span class="currency"&gt;$&lt;/span&gt;
+900 on the option with the highest observed return. We could compare this with other fixed budgets:&lt;/p&gt;
 &lt;div class="table-wrapper"&gt;
 &lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
-&lt;th style="text-align: right"&gt;Exploration budget&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Exploration per option&lt;/th&gt;
-&lt;th style="text-align: right"&gt;Remaining bankroll&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Exploration budget&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Exploration per option&lt;/th&gt;
+&lt;th class="table-cell table-cell--right"&gt;Remaining bankroll&lt;/th&gt;
 &lt;/tr&gt;
 &lt;/thead&gt;
 &lt;tbody&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;50&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;10&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;950&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+50&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+10&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+950&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;100&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;20&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;900&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+100&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+20&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+900&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;150&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;30&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;850&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+150&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+30&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+850&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;200&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;40&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;800&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+200&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+40&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+800&lt;/td&gt;
 &lt;/tr&gt;
 &lt;tr&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;300&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;60&lt;/td&gt;
-&lt;td style="text-align: right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;700&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+300&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+60&lt;/td&gt;
+&lt;td class="table-cell table-cell--right"&gt;&lt;span class="currency"&gt;$&lt;/span&gt;
+700&lt;/td&gt;
 &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
-&lt;/div&gt;&lt;p&gt;Monte Carlo simulation could compare the average final bankroll produced by these strategies. But this immediately raises another question: why should the exploration budget be fixed in advance?&lt;/p&gt;
-&lt;p&gt;If the evidence after &lt;span class="currency"&gt;$&lt;/span&gt;40 strongly favors one option, continuing to explore may be wasteful. If the evidence is still ambiguous after &lt;span class="currency"&gt;$&lt;/span&gt;200, stopping simply because the predetermined budget has been exhausted may also be wasteful.&lt;/p&gt;
+&lt;/div&gt;
+&lt;p&gt;Monte Carlo simulation could compare the average final bankroll produced by these strategies. But this immediately raises another question: why should the exploration budget be fixed in advance?&lt;/p&gt;
+&lt;p&gt;If the evidence after &lt;span class="currency"&gt;$&lt;/span&gt;
+40 strongly favors one option, continuing to explore may be wasteful. If the evidence is still ambiguous after &lt;span class="currency"&gt;$&lt;/span&gt;
+200, stopping simply because the predetermined budget has been exhausted may also be wasteful.&lt;/p&gt;
 &lt;p&gt;Ideally, the decision to explore should depend on the information accumulated so far.&lt;/p&gt;
 &lt;h3 id="what-can-we-infer-from-the-data"&gt;What Can We Infer From the Data?&lt;/h3&gt;
-&lt;p&gt;After each &lt;span class="currency"&gt;$&lt;/span&gt;1 play, we observe another payout. We can use these observations to update our estimates of the five expected payouts. Suppose that at some point our estimates are:&lt;/p&gt;
+&lt;p&gt;After each &lt;span class="currency"&gt;$&lt;/span&gt;
+1 play, we observe another payout. We can use these observations to update our estimates of the five expected payouts. Suppose that at some point our estimates are:&lt;/p&gt;
 $$
 \mu_1\approx0.91,\quad
 \mu_2\approx0.94,\quad
@@ -637,8 +676,12 @@ P(\text{Option 4 is best}\mid D_t)=0.97
 $$&lt;p&gt;would mean that, under our model and prior assumptions, there is a 97% posterior probability that option 4 has the highest expected payout.&lt;/p&gt;
 &lt;p&gt;But even a high probability of having identified the best option does not automatically tell us to stop exploring. The difference between the options also matters. If option 4 is probably best but is expected to be only marginally better than option 3, another observation might still be useful. If option 4 appears to be dramatically better, further exploration may have very little value. This brings us to the value of information.&lt;/p&gt;
 &lt;h3 id="exploration-as-a-decision-problem"&gt;Exploration as a Decision Problem&lt;/h3&gt;
-&lt;p&gt;Suppose there are &lt;span class="currency"&gt;$&lt;/span&gt;600 left in the bankroll. We could use the next &lt;span class="currency"&gt;$&lt;/span&gt;1 on the option that currently looks best, or we could use it to gather more information about another option.&lt;/p&gt;
-&lt;p&gt;The second choice has an immediate cost: we give up the opportunity to exploit our current information with that &lt;span class="currency"&gt;$&lt;/span&gt;1. But the resulting observation could change what we do with the remaining &lt;span class="currency"&gt;$&lt;/span&gt;599.&lt;/p&gt;
+&lt;p&gt;Suppose there are &lt;span class="currency"&gt;$&lt;/span&gt;
+600 left in the bankroll. We could use the next &lt;span class="currency"&gt;$&lt;/span&gt;
+1 on the option that currently looks best, or we could use it to gather more information about another option.&lt;/p&gt;
+&lt;p&gt;The second choice has an immediate cost: we give up the opportunity to exploit our current information with that &lt;span class="currency"&gt;$&lt;/span&gt;
+1. But the resulting observation could change what we do with the remaining &lt;span class="currency"&gt;$&lt;/span&gt;
+599.&lt;/p&gt;
 &lt;p&gt;The relevant quantity is therefore not simply the expected payout of the exploratory play. It is the expected improvement in future decisions caused by the information that play provides.&lt;/p&gt;
 &lt;p&gt;Conceptually, we want to compare the expected final bankroll from exploiting now with the expected final bankroll from collecting another observation and then making better decisions with the information it provides.&lt;/p&gt;
 &lt;p&gt;If the latter is larger, exploration is worthwhile. If it is smaller, exploitation is preferable.&lt;/p&gt;
@@ -660,15 +703,20 @@ $$&lt;p&gt;The prior represents our uncertainty before observing any plays. It m
 &lt;p&gt;This assumption is not contained in the original problem. We are adding it in order to make the decision problem well-defined.&lt;/p&gt;
 &lt;p&gt;That distinction is important because changing the prior can change the optimal strategy.&lt;/p&gt;
 &lt;h3 id="monte-carlo-comes-after-the-model"&gt;Monte Carlo Comes After the Model&lt;/h3&gt;
-&lt;p&gt;Once we have specified a model for the unknown machine, Monte Carlo gives us a practical way to evaluate a strategy. A single simulation run still contains only one player and one &lt;span class="currency"&gt;$&lt;/span&gt;1000 bankroll. We first generate a possible hidden state of the five options from the model. The player does not observe that hidden state. The player only sees the outcomes of the plays they choose to make.&lt;/p&gt;
-&lt;p&gt;The strategy then uses the available information to decide where to spend each &lt;span class="currency"&gt;$&lt;/span&gt;1. After every observation, it updates its beliefs and chooses the next action.&lt;/p&gt;
-&lt;p&gt;When the &lt;span class="currency"&gt;$&lt;/span&gt;1000 has been exhausted, we record the final bankroll. We then repeat the entire experiment many times. Each run represents a different possible realization of the same decision problem. For example:&lt;/p&gt;
-&lt;div&gt;
-Run 1 → &lt;span class="currency"&gt;$&lt;/span&gt;1137&lt;br&gt;
-Run 2 → &lt;span class="currency"&gt;$&lt;/span&gt;812&lt;br&gt;
-Run 3 → &lt;span class="currency"&gt;$&lt;/span&gt;1264&lt;br&gt;
-Run 4 → &lt;span class="currency"&gt;$&lt;/span&gt;947
-&lt;/div&gt;
+&lt;p&gt;Once we have specified a model for the unknown machine, Monte Carlo gives us a practical way to evaluate a strategy. A single simulation run still contains only one player and one &lt;span class="currency"&gt;$&lt;/span&gt;
+1000 bankroll. We first generate a possible hidden state of the five options from the model. The player does not observe that hidden state. The player only sees the outcomes of the plays they choose to make.&lt;/p&gt;
+&lt;p&gt;The strategy then uses the available information to decide where to spend each &lt;span class="currency"&gt;$&lt;/span&gt;
+1. After every observation, it updates its beliefs and chooses the next action.&lt;/p&gt;
+&lt;p&gt;When the &lt;span class="currency"&gt;$&lt;/span&gt;
+1000 has been exhausted, we record the final bankroll. We then repeat the entire experiment many times. Each run represents a different possible realization of the same decision problem. For example:
+Run 1 → &lt;span class="currency"&gt;$&lt;/span&gt;
+1137&lt;br&gt;
+Run 2 → &lt;span class="currency"&gt;$&lt;/span&gt;
+812&lt;br&gt;
+Run 3 → &lt;span class="currency"&gt;$&lt;/span&gt;
+1264&lt;br&gt;
+Run 4 → &lt;span class="currency"&gt;$&lt;/span&gt;
+947&lt;/p&gt;
 &lt;p&gt;After enough repetitions, the average final bankroll estimates:&lt;/p&gt;
 $$
 E[B_{\text{final}}\mid\text{strategy, model}]
@@ -699,17 +747,23 @@ $$&lt;p&gt;In practice, our estimates would have uncertainty, so we would not no
 &lt;h3 id="what-we-can-actually-answer"&gt;What We Can Actually Answer&lt;/h3&gt;
 &lt;p&gt;The original question sounds simple:&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;How much of the &lt;span class="currency"&gt;$&lt;/span&gt;1000 should I spend figuring out which option is best?&lt;/p&gt;
+&lt;p&gt;How much of the &lt;span class="currency"&gt;$&lt;/span&gt;
+1000 should I spend figuring out which option is best?&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;But the answer cannot be obtained from $x$ alone.&lt;/p&gt;
 &lt;p&gt;The first thing we need is a probability model describing our uncertainty about the unknown options. Once that model is specified, we can update it after every play and use the resulting posterior distribution to evaluate the expected value of further information.&lt;/p&gt;
 &lt;p&gt;The decision then becomes a sequential optimization problem:&lt;/p&gt;
 $$
 \max_{\pi}E_\pi[B_{\text{final}}]
-$$&lt;p&gt;where the policy $\pi$ decides where to spend each &lt;span class="currency"&gt;$&lt;/span&gt;1 based on everything observed so far. Monte Carlo can then be used to compare those policies and estimate their expected final bankrolls. So the interesting question is not really whether &lt;span class="currency"&gt;$&lt;/span&gt;100, &lt;span class="currency"&gt;$&lt;/span&gt;200 or &lt;span class="currency"&gt;$&lt;/span&gt;300 is the &amp;ldquo;correct&amp;rdquo; exploration budget. There may not be a fixed exploration budget at all.&lt;/p&gt;
+$$&lt;p&gt;where the policy $\pi$ decides where to spend each &lt;span class="currency"&gt;$&lt;/span&gt;
+1 based on everything observed so far. Monte Carlo can then be used to compare those policies and estimate their expected final bankrolls. So the interesting question is not really whether &lt;span class="currency"&gt;$&lt;/span&gt;
+100, &lt;span class="currency"&gt;$&lt;/span&gt;
+200 or &lt;span class="currency"&gt;$&lt;/span&gt;
+300 is the &amp;ldquo;correct&amp;rdquo; exploration budget. There may not be a fixed exploration budget at all.&lt;/p&gt;
 &lt;p&gt;The more fundamental question is:&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Given a particular model of uncertainty about the five choices, how should a &lt;span class="currency"&gt;$&lt;/span&gt;1000 bankroll be allocated between learning and exploiting what has already been learned?&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Given a particular model of uncertainty about the five choices, how should a &lt;span class="currency"&gt;$&lt;/span&gt;
+1000 bankroll be allocated between learning and exploiting what has already been learned?&lt;/strong&gt;&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;That is a problem we can actually simulate, analyze and test.&lt;/p&gt;</description></item><item><title>Correlation vs. causation?</title><link>https://sarbhanub.github.io/blog/correlation-vs-causation/</link><pubDate>Sun, 04 Aug 2024 00:00:00 +0000</pubDate><author>sarbhanu.baidya+work@gmail.com (Sarbhanu Baidya)</author><guid isPermaLink="true">https://sarbhanub.github.io/blog/correlation-vs-causation/</guid><description>&lt;figure&gt;&lt;img src="https://sarbhanub.github.io/blog/correlation-vs-causation/assets/image/1722672350951.jpeg"
 alt="Funny image on how correlation and causation can be misinterpreted"&gt;
